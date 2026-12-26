@@ -19,5 +19,8 @@ output/
 .env
 *.env
 
+# Local Copilot CLI audit logs may contain sensitive data
+.github/hooks/logs/
+
 # Node modules (PM2 / ecosystem)
 node_modules/
