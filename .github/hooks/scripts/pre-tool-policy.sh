@@ -26,6 +26,8 @@ if [ "$TOOL_NAME" = "bash" ] && printf '%s' "$TOOL_ARGS_RAW" | jq -e 'type == "o
     AUDIT_FLAG="HIGH_RISK_INFRA"
   elif printf '%s' "$COMMAND" | grep -Eqi '(^|[^[:alnum:]_])(DROP[[:space:]]+(DATABASE|TABLE)|TRUNCATE[[:space:]]+TABLE|FLUSHALL|FLUSHDB)([^[:alnum:]_]|$)'; then
     AUDIT_FLAG="HIGH_RISK_DATABASE"
+  elif printf '%s' "$COMMAND" | grep -Eqi '(^|[^[:alnum:].-])([[:alnum:].-]+\.)?(samsung\.com|adobe\.io|adobe\.com|cloudflare\.com|mercadolibre\.com|mercadopago\.com|facebook\.com|instagram\.com|meta\.com)([^[:alnum:].-]|$)'; then
+    AUDIT_FLAG="EXTERNAL_SERVICE"
   fi
 fi
 

@@ -112,7 +112,7 @@ Ver estado: https://github.com/armandocampos19852020-jpg/Experto-agi/actions
 
 ### 🛡️ Auditoría local de Copilot CLI
 
-La configuración `.github/hooks/copilot-cli-policy.json` registra eventos `sessionStart`, `userPromptSubmitted` y `preToolUse`. Los scripts Bash guardan los prompts y argumentos de herramientas con redacción básica, y etiquetan comandos de sistema, infraestructura y base de datos de alto riesgo. **El modo actual solo audita: no bloquea la ejecución.**
+La configuración `.github/hooks/copilot-cli-policy.json` registra eventos `sessionStart`, `userPromptSubmitted` y `preToolUse`. Los scripts Bash redactan patrones de credenciales comunes, incluidas variables sensibles con nombres de Samsung, Adobe, Cloudflare, Mercado Libre/Mercado Pago y Facebook/Meta, y etiquetan comandos de sistema, infraestructura y base de datos de alto riesgo. Las llamadas a dominios de esos proveedores se marcan como `EXTERNAL_SERVICE` para darles visibilidad en el registro; no se bloquean. **El modo actual solo audita: no bloquea la ejecución.**
 
 Requiere Bash y `jq`. Copilot CLI ejecuta los hooks desde `.github/hooks`; los registros se guardan en `.github/hooks/logs/audit.jsonl`, con permisos locales restrictivos, y esa ruta está excluida de Git. Para probarlos manualmente:
 
@@ -123,7 +123,7 @@ printf '%s\n' '{"toolName":"bash","toolArgs":"{\"command\":\"terraform destroy -
   | .github/hooks/scripts/pre-tool-policy.sh
 ```
 
-La redacción se basa en patrones y no garantiza la detección de todos los secretos; trata los registros como datos sensibles y aplica una política local de retención. Para ejecutar las pruebas de regresión: `bash tests/test_copilot_hooks.sh`.
+La redacción se basa en patrones y no garantiza la detección de todos los secretos ni cubre toda variante de nombre o dominio. Trata los registros como datos sensibles y aplica una política local de retención. Para ejecutar las pruebas de regresión: `bash tests/test_copilot_hooks.sh`.
 
 ### 🔐 Configuración de Secretos
 
